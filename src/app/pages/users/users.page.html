@@ -62,12 +62,12 @@
     <div class="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-100">
       <table class="w-full text-left text-sm">
         <thead class="bg-slate-50 text-slate-500">
-          <tr>
+          <tr class="whitespace-nowrap">
             <th class="px-4 py-3 font-medium">Foto</th>
             <th class="px-4 py-3 font-medium">
               <button (click)="toggleSort('name')" class="hover:text-brand-600">Nome {{ sortIcon('name') }}</button>
             </th>
-            <th class="px-4 py-3 font-medium">Username</th>
+            <th class="px-4 py-3 font-medium">Nome de usuário</th>
             <th class="px-4 py-3 font-medium">Email</th>
             <th class="px-4 py-3 font-medium">Telefone</th>
             <th class="px-4 py-3 font-medium">
@@ -86,8 +86,7 @@
         </thead>
         <tbody class="divide-y divide-slate-100">
           @for (user of filteredUsers(); track user.id) {
-            <tr class="whitespace-nowrap hover:bg-slate-50">
-              <td class="px-4 py-3">
+              <tr (click)="selectedUser.set(user)" class="cursor-pointer whitespace-nowrap hover:bg-slate-50">              <td class="px-4 py-3">
                 <img [src]="user.image" [alt]="user.firstName" class="h-9 w-9 rounded-full bg-slate-100" />
               </td>
               <td class="px-4 py-3 font-medium text-slate-900">{{ user.firstName }} {{ user.lastName }}</td>
@@ -110,4 +109,5 @@
       </table>
     </div>
   }
+  <app-user-detail-modal [user]="selectedUser()" (closed)="selectedUser.set(null)" />
 </main>
