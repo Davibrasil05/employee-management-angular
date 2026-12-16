@@ -91,7 +91,18 @@ export class DashboardPage {
     maintainAspectRatio: false,
     indexAxis: 'y',
     plugins: { legend: { display: false } },
-    scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } },
+    scales: {
+      x: { beginAtZero: true, ticks: { stepSize: 1 } },
+      y: {
+        ticks: {
+          // Long company names get cut off on small screens; the tooltip still shows the full name
+          callback(value) {
+            const label = this.getLabelForValue(Number(value));
+            return label.length > 18 ? label.slice(0, 18) + '…' : label;
+          },
+        },
+      },
+    },
   };
 
   constructor() {

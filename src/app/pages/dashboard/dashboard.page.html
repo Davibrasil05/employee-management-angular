@@ -34,7 +34,7 @@
         <svg lucideArrowDown class="h-6 w-6"></svg>
       </app-stat-card>
     </div>
-    <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
       <app-chart-card title="Usuários por sexo">
         <canvas baseChart type="doughnut" [data]="genderChart()" [options]="doughnutOptions"></canvas>
       </app-chart-card>
@@ -43,7 +43,7 @@
         <canvas baseChart type="bar" [data]="ageByGenderChart()" [options]="ageOptions"></canvas>
       </app-chart-card>
 
-      <app-chart-card title="Usuários por empresa (top 10)" class="lg:col-span-2">
+      <app-chart-card title="Usuários por empresa (top 10)" class="md:col-span-2">
         <canvas baseChart type="bar" [data]="companyChart()" [options]="companyOptions"></canvas>
       </app-chart-card>
     </div>
