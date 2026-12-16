@@ -1,12 +1,25 @@
 import { Component, computed, inject } from '@angular/core';
 import { ChartData, ChartOptions } from 'chart.js';
 import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2-charts';
-import { LucideUsers, LucideMars, LucideVenus, LucideCalendar, LucideArrowUp, LucideArrowDown } from '@lucide/angular';
+import {
+  LucideUsers,
+  LucideMars,
+  LucideVenus,
+  LucideCalendar,
+  LucideArrowUp,
+  LucideArrowDown,
+} from '@lucide/angular';
 import { Header } from '../../components/header/header';
 import { UsersStore } from '../../services/users.store';
 import { StatCard } from '../../components/stat-card/stat-card';
 import { ChartCard } from '../../components/chart-card/chart-card';
-import { averageAge, countByGender, oldestUser, topCompanies, youngestUser } from '../../utils/user-stats';
+import {
+  averageAge,
+  countByGender,
+  oldestUser,
+  topCompanies,
+  youngestUser,
+} from '../../utils/user-stats';
 import { LoadingState } from '../../components/loading-state/loading-state';
 import { ErrorState } from '../../components/error-state/error-state';
 
@@ -45,7 +58,9 @@ export class DashboardPage {
 
   protected genderChart = computed<ChartData<'doughnut'>>(() => ({
     labels: ['Homens', 'Mulheres'],
-    datasets: [{ data: [this.men(), this.women()], backgroundColor: [BRAND, ACCENT], borderWidth: 0 }],
+    datasets: [
+      { data: [this.men(), this.women()], backgroundColor: [BRAND, ACCENT], borderWidth: 0 },
+    ],
   }));
 
   protected ageByGenderChart = computed<ChartData<'bar'>>(() => {
@@ -71,7 +86,12 @@ export class DashboardPage {
     return {
       labels: top.map((c) => c.name),
       datasets: [
-        { label: 'Funcionários', data: top.map((c) => c.count), backgroundColor: BRAND, borderRadius: 6 },
+        {
+          label: 'Funcionários',
+          data: top.map((c) => c.count),
+          backgroundColor: BRAND,
+          borderRadius: 6,
+        },
       ],
     };
   });

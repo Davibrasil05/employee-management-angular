@@ -13,7 +13,15 @@ import { ErrorState } from '../../components/error-state/error-state';
 
 @Component({
   selector: 'app-users',
-  imports: [Header, FormsModule, LucideSearch, LucideChevronDown, UserDetailModal, LoadingState, ErrorState],
+  imports: [
+    Header,
+    FormsModule,
+    LucideSearch,
+    LucideChevronDown,
+    UserDetailModal,
+    LoadingState,
+    ErrorState,
+  ],
   templateUrl: './users.page.html',
 })
 export class UsersPage {
@@ -55,15 +63,15 @@ export class UsersPage {
     this.store.load();
   }
 
-    protected clearFilters(): void {
-      this.search.set('');
-      this.gender.set('');
-      this.minAge.set(null);
-      this.maxAge.set(null);
-      this.company.set('');
-      this.state.set('');
-      this.sortField.set(null);
-      this.sortDirection.set('asc');
+  protected clearFilters(): void {
+    this.search.set('');
+    this.gender.set('');
+    this.minAge.set(null);
+    this.maxAge.set(null);
+    this.company.set('');
+    this.state.set('');
+    this.sortField.set(null);
+    this.sortDirection.set('asc');
   }
 
   protected toggleSort(field: SortField): void {

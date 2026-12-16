@@ -7,11 +7,11 @@ const API_URL = 'https://dummyjson.com';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
-    private http = inject(HttpClient);
+  private http = inject(HttpClient);
 
-    getUsers(): Observable<User[]> {
-        return this.http
-            .get<unknown>(`${API_URL}/users?limit=0`)
-            .pipe(map((res) => UsersResponseSchema.parse(res).users));
-    }
+  getUsers(): Observable<User[]> {
+    return this.http
+      .get<unknown>(`${API_URL}/users?limit=0`)
+      .pipe(map((res) => UsersResponseSchema.parse(res).users));
+  }
 }
