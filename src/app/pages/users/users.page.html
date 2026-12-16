@@ -65,22 +65,30 @@
           <tr class="whitespace-nowrap">
             <th class="px-4 py-3 font-medium">Foto</th>
             <th class="px-4 py-3 font-medium">
-              <button (click)="toggleSort('name')" class="hover:text-brand-600">Nome {{ sortIcon('name') }}</button>
+              <button (click)="toggleSort('name')" class="inline-flex items-center gap-1 hover:text-brand-600">
+                Nome <app-sort-icon [direction]="sortDirectionFor('name')" />
+              </button>
             </th>
             <th class="px-4 py-3 font-medium">Nome de usuário</th>
             <th class="px-4 py-3 font-medium">Email</th>
             <th class="px-4 py-3 font-medium">Telefone</th>
             <th class="px-4 py-3 font-medium">
-              <button (click)="toggleSort('company')" class="hover:text-brand-600">Empresa {{ sortIcon('company') }}</button>
+              <button (click)="toggleSort('company')" class="inline-flex items-center gap-1 hover:text-brand-600">
+                Empresa <app-sort-icon [direction]="sortDirectionFor('company')" />
+              </button>
             </th>
             <th class="px-4 py-3 font-medium">Cargo</th>
             <th class="px-4 py-3 font-medium">
-              <button (click)="toggleSort('city')" class="hover:text-brand-600">Cidade {{ sortIcon('city') }}</button>
+              <button (click)="toggleSort('city')" class="inline-flex items-center gap-1 hover:text-brand-600">
+                Cidade <app-sort-icon [direction]="sortDirectionFor('city')" />
+              </button>
             </th>
             <th class="px-4 py-3 font-medium">Estado</th>
             <th class="px-4 py-3 font-medium">Sexo</th>
             <th class="px-4 py-3 font-medium">
-              <button (click)="toggleSort('age')" class="hover:text-brand-600">Idade {{ sortIcon('age') }}</button>
+              <button (click)="toggleSort('age')" class="inline-flex items-center gap-1 hover:text-brand-600">
+                Idade <app-sort-icon [direction]="sortDirectionFor('age')" />
+              </button>
             </th>
           </tr>
         </thead>
