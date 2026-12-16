@@ -1,0 +1,40 @@
+<main class="mx-auto max-w-6xl p-4 sm:p-8">
+  <div class="mb-8 flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-slate-900">Dashboard</h1>
+    <button (click)="logout()" class="text-sm font-medium text-brand-600 hover:underline">Sair</button>
+  </div>
+
+  @if (store.loading()) {
+    <p class="text-slate-500">Carregando...</p>
+  } @else if (store.error()) {
+    <p class="text-red-600">{{ store.error() }}</p>
+  } @else {
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <app-stat-card label="Total de usuários" [value]="total()">
+        <svg lucideUsers class="h-6 w-6"></svg>
+      </app-stat-card>
+
+      <app-stat-card label="Homens" [value]="men()">
+        <svg lucideMars class="h-6 w-6"></svg>
+      </app-stat-card>
+
+      <app-stat-card label="Mulheres" [value]="women()">
+        <svg lucideVenus class="h-6 w-6"></svg>
+      </app-stat-card>
+
+      <app-stat-card label="Média de idade" [value]="avgAge() + ' anos'">
+        <svg lucideCalendar class="h-6 w-6"></svg>
+      </app-stat-card>
+
+      <app-stat-card label="Mais velho" [value]="(oldest()?.age ?? '-') + ' anos'"
+                     [hint]="oldest()?.firstName + ' ' + oldest()?.lastName">
+        <svg lucideArrowUp class="h-6 w-6"></svg>
+      </app-stat-card>
+
+      <app-stat-card label="Mais novo" [value]="(youngest()?.age ?? '-') + ' anos'"
+                     [hint]="youngest()?.firstName + ' ' + youngest()?.lastName">
+        <svg lucideArrowDown class="h-6 w-6"></svg>
+      </app-stat-card>
+    </div>
+  }
+</main>
