@@ -10,6 +10,7 @@ import { UserDetailModal } from '../../components/user-detail-modal/user-detail-
 import { User } from '../../models/user.schema';
 import { LoadingState } from '../../components/loading-state/loading-state';
 import { ErrorState } from '../../components/error-state/error-state';
+import { SortIcon } from '../../components/sort-icon/sort-icon';
 
 @Component({
   selector: 'app-users',
@@ -21,6 +22,7 @@ import { ErrorState } from '../../components/error-state/error-state';
     UserDetailModal,
     LoadingState,
     ErrorState,
+    SortIcon,
   ],
   templateUrl: './users.page.html',
 })
@@ -83,8 +85,7 @@ export class UsersPage {
     }
   }
 
-  protected sortIcon(field: SortField): string {
-    if (this.sortField() !== field) return '↕';
-    return this.sortDirection() === 'asc' ? '↑' : '↓';
+  protected sortDirectionFor(field: SortField): SortDirection | null {
+    return this.sortField() === field ? this.sortDirection() : null;
   }
 }
