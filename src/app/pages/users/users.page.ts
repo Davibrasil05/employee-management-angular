@@ -6,10 +6,12 @@ import { UsersStore } from '../../services/users.store';
 import { matchesSearch } from '../../utils/user-search';
 import { matchesFilters, uniqueSorted } from '../../utils/user-filters';
 import { SortDirection, SortField, sortUsers } from '../../utils/user-sort';
+import { UserDetailModal } from '../../components/user-detail-modal/user-detail-modal';
+import { User } from '../../models/user.schema';
 
 @Component({
   selector: 'app-users',
-  imports: [Header, FormsModule, LucideSearch, LucideChevronDown],
+  imports: [Header, FormsModule, LucideSearch, LucideChevronDown, UserDetailModal],
   templateUrl: './users.page.html',
 })
 export class UsersPage {
@@ -21,6 +23,7 @@ export class UsersPage {
   protected maxAge = signal<number | null>(null);
   protected company = signal('');
   protected state = signal('');
+  protected selectedUser = signal<User | null>(null);
 
   protected sortField = signal<SortField | null>(null);
   protected sortDirection = signal<SortDirection>('asc');
