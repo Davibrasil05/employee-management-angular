@@ -12,9 +12,17 @@ export function averageAge(users: User[]): number {
 }
 
 export function oldestUser(users: User[]): User | undefined {
-  return users.reduce<User | undefined>((oldest, u) => (!oldest || u.age > oldest.age ? u : oldest), undefined);
+  let oldest = users[0];
+  for (const u of users) {
+    if (u.age > oldest.age) oldest = u;
+  }
+  return oldest;
 }
 
 export function youngestUser(users: User[]): User | undefined {
-  return users.reduce<User | undefined>((youngest, u) => (!youngest || u.age < youngest.age ? u : youngest), undefined);
+  let youngest = users[0];
+  for (const u of users) {
+    if (u.age < youngest.age) youngest = u;
+  }
+  return youngest;
 }
