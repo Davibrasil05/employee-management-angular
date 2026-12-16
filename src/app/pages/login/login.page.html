@@ -1,0 +1,91 @@
+<main class="grid min-h-screen lg:grid-cols-2">
+  <!-- Brand panel (desktop only) -->
+  <section class="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-violet-700 p-12 text-white lg:flex">
+    <div class="bg-dots pointer-events-none absolute inset-0 opacity-30"></div>
+    <span class="pointer-events-none absolute -right-10 bottom-10 select-none text-[16rem] font-extrabold leading-none text-white/10">//</span>
+
+    <div class="relative flex items-center gap-2 text-xl font-bold">
+      EM<span class="text-accent-400">//</span>
+      <span class="ml-1 text-base font-medium text-white/80">Employee Management</span>
+    </div>
+
+    <div class="relative max-w-md space-y-8">
+      <h2 class="text-4xl font-bold leading-tight">
+        Sua equipe, <span class="text-accent-400">em um só lugar.</span>
+      </h2>
+
+      <ul class="space-y-4">
+        @for (item of features; track item) {
+          <li class="flex items-center gap-3">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-accent-400 text-accent-400">
+              <svg lucideCheck class="h-4 w-4"></svg>
+            </span>
+            <span class="text-white/90">{{ item }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <p class="relative text-sm text-white/60">Desafio Técnico · Estágio Web</p>
+  </section>
+
+  <!-- Login form -->
+  <section class="flex items-center justify-center bg-surface px-4 py-12 sm:px-6">
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate
+          class="w-full max-w-md space-y-6 rounded-3xl bg-white p-6 shadow-xl shadow-brand-900/5 ring-1 ring-slate-100 sm:p-10">
+      <div>
+        <div class="mb-6 text-2xl font-bold text-brand-700 lg:hidden">EM<span class="text-accent-500">//</span></div>
+        <h1 class="text-3xl font-bold text-slate-900">Bem-vindo de volta</h1>
+        <p class="mt-2 text-slate-500">Entre para acessar o painel de funcionários.</p>
+      </div>
+
+      <div>
+        <label for="email" class="mb-1.5 block text-sm font-medium text-slate-700">E-mail</label>
+        <div class="relative">
+          <svg lucideMail class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></svg>
+          <input id="email" type="email" formControlName="email" placeholder="voce@email.com"
+                 class="w-full rounded-xl border bg-white py-3 pl-10 pr-3 transition focus:outline-none focus:ring-4"
+                 [class]="inputClass('email')" />
+        </div>
+        @if (hasError('email', 'required')) {
+          <p class="mt-1.5 text-sm text-red-600">Informe o e-mail.</p>
+        } @else if (hasError('email', 'email')) {
+          <p class="mt-1.5 text-sm text-red-600">E-mail inválido.</p>
+        }
+      </div>
+
+      <div>
+        <label for="password" class="mb-1.5 block text-sm font-medium text-slate-700">Senha</label>
+        <div class="relative">
+          <svg lucideLock class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></svg>
+          <input id="password" formControlName="password" placeholder="••••••••"
+                 [type]="showPassword() ? 'text' : 'password'"
+                 class="w-full rounded-xl border bg-white py-3 pl-10 pr-11 transition focus:outline-none focus:ring-4"
+                 [class]="inputClass('password')" />
+          <button type="button" (click)="togglePassword()"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-600"
+                  [attr.aria-label]="showPassword() ? 'Ocultar senha' : 'Mostrar senha'">
+            @if (showPassword()) {
+              <svg lucideEyeOff class="h-5 w-5"></svg>
+            } @else {
+              <svg lucideEye class="h-5 w-5"></svg>
+            }
+          </button>
+        </div>
+        @if (hasError('password', 'required')) {
+          <p class="mt-1.5 text-sm text-red-600">Informe a senha.</p>
+        }
+      </div>
+
+      <button type="submit" [disabled]="loading()"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 active:scale-[0.98] disabled:opacity-70">
+        @if (loading()) {
+          <span class="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
+          Entrando...
+        } @else {
+          Entrar
+        }
+      </button>
+    </form>
+  </section>
+</main>

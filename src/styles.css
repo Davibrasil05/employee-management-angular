@@ -1,2 +1,48 @@
 /* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  /* Blue-violet (primary) */
+  --color-brand-50:  #eef0ff;
+  --color-brand-100: #dfe2ff;
+  --color-brand-200: #c3c8ff;
+  --color-brand-300: #9ea3ff;
+  --color-brand-400: #7672fb;
+  --color-brand-500: #5650f5;
+  --color-brand-600: #3b34e8;
+  --color-brand-700: #2f27c9;
+  --color-brand-800: #2a24a3;
+  --color-brand-900: #26227f;
+  --color-brand-950: #17144a;
+
+  /* Lime green (accent) */
+  --color-accent-300: #a8eb8a;
+  --color-accent-400: #7fdd5c;
+  --color-accent-500: #5fcf3a;
+  --color-accent-600: #47ad28;
+
+  /* App background */
+  --color-surface: #f4f5f7;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface);
+  color: var(--color-slate-800);
+}
+
+/* Tailwind v4 resets buttons to the default cursor; restore the pointer for clickable controls */
+@layer base {
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Dot texture used on the login brand panel */
+@utility bg-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.35) 1px, transparent 1px);
+  background-size: 20px 20px;
+}

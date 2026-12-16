@@ -1,0 +1,51 @@
+<app-header />
+<main class="mx-auto max-w-7xl p-4 sm:p-8">
+  <h1 class="mb-6 text-2xl font-bold text-slate-900">Dashboard</h1>
+
+  @if (store.loading()) {
+    <app-loading-state />
+  } @else if (store.error()) {
+    <app-error-state [message]="store.error()!" (retry)="store.load(true)" />
+  } @else {
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <app-stat-card label="Total de usuários" [value]="total()">
+        <svg lucideUsers class="h-6 w-6"></svg>
+      </app-stat-card>
+
+      <app-stat-card label="Homens" [value]="men()">
+        <svg lucideMars class="h-6 w-6"></svg>
+      </app-stat-card>
+
+      <app-stat-card label="Mulheres" [value]="women()">
+        <svg lucideVenus class="h-6 w-6"></svg>
+      </app-stat-card>
+
+      <app-stat-card label="Média de idade" [value]="avgAge() + ' anos'">
+        <svg lucideCalendar class="h-6 w-6"></svg>
+      </app-stat-card>
+
+      <app-stat-card label="Mais velho" [value]="(oldest()?.age ?? '-') + ' anos'"
+                     [hint]="oldest()?.firstName + ' ' + oldest()?.lastName">
+        <svg lucideArrowUp class="h-6 w-6"></svg>
+      </app-stat-card>
+
+      <app-stat-card label="Mais novo" [value]="(youngest()?.age ?? '-') + ' anos'"
+                     [hint]="youngest()?.firstName + ' ' + youngest()?.lastName">
+        <svg lucideArrowDown class="h-6 w-6"></svg>
+      </app-stat-card>
+    </div>
+    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+      <app-chart-card title="Usuários por sexo">
+        <canvas baseChart type="doughnut" [data]="genderChart()" [options]="doughnutOptions"></canvas>
+      </app-chart-card>
+
+      <app-chart-card title="Média de idade por sexo">
+        <canvas baseChart type="bar" [data]="ageByGenderChart()" [options]="ageOptions"></canvas>
+      </app-chart-card>
+
+      <app-chart-card title="Usuários por empresa (top 10)" class="md:col-span-2">
+        <canvas baseChart type="bar" [data]="companyChart()" [options]="companyOptions"></canvas>
+      </app-chart-card>
+    </div>
+  }
+</main>
