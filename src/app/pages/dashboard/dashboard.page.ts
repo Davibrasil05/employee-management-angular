@@ -1,19 +1,17 @@
-import { Component, computed, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, computed, inject} from '@angular/core';
 import { LucideUsers, LucideMars, LucideVenus, LucideCalendar, LucideArrowUp, LucideArrowDown } from '@lucide/angular';
-import { AuthService } from '../../services/auth.service';
+import { Header } from '../../components/header/header';
 import { UsersStore } from '../../services/users.store';
 import { StatCard } from '../../components/stat-card/stat-card';
 import { averageAge, countByGender, oldestUser, youngestUser } from '../../utils/user-stats';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [StatCard, LucideUsers, LucideMars, LucideVenus, LucideCalendar, LucideArrowUp, LucideArrowDown],
+  imports: [Header, StatCard, LucideUsers, LucideMars, LucideVenus, LucideCalendar, LucideArrowUp, LucideArrowDown],  
   templateUrl: './dashboard.page.html',
 })
 export class DashboardPage {
-  private auth = inject(AuthService);
-  private router = inject(Router);
+
   protected store = inject(UsersStore);
 
   protected total = computed(() => this.store.users().length);
@@ -27,8 +25,4 @@ export class DashboardPage {
     this.store.load();
   }
 
-  protected logout(): void {
-    this.auth.logout();
-    this.router.navigate(['/login']);
-  }
 }
