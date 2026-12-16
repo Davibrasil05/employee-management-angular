@@ -8,10 +8,12 @@ import { matchesFilters, uniqueSorted } from '../../utils/user-filters';
 import { SortDirection, SortField, sortUsers } from '../../utils/user-sort';
 import { UserDetailModal } from '../../components/user-detail-modal/user-detail-modal';
 import { User } from '../../models/user.schema';
+import { LoadingState } from '../../components/loading-state/loading-state';
+import { ErrorState } from '../../components/error-state/error-state';
 
 @Component({
   selector: 'app-users',
-  imports: [Header, FormsModule, LucideSearch, LucideChevronDown, UserDetailModal],
+  imports: [Header, FormsModule, LucideSearch, LucideChevronDown, UserDetailModal, LoadingState, ErrorState],
   templateUrl: './users.page.html',
 })
 export class UsersPage {

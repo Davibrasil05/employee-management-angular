@@ -7,6 +7,8 @@ import { UsersStore } from '../../services/users.store';
 import { StatCard } from '../../components/stat-card/stat-card';
 import { ChartCard } from '../../components/chart-card/chart-card';
 import { averageAge, countByGender, oldestUser, topCompanies, youngestUser } from '../../utils/user-stats';
+import { LoadingState } from '../../components/loading-state/loading-state';
+import { ErrorState } from '../../components/error-state/error-state';
 
 // Same values as the brand-600 and accent-500 tokens in styles.css
 const BRAND = '#3b34e8';
@@ -18,6 +20,8 @@ const ACCENT = '#5fcf3a';
     Header,
     StatCard,
     ChartCard,
+    LoadingState,
+    ErrorState,
     BaseChartDirective,
     LucideUsers,
     LucideMars,
