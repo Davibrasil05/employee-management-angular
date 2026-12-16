@@ -7,6 +7,13 @@
   } @else if (store.error()) {
     <p class="text-red-600">{{ store.error() }}</p>
   } @else {
+
+    <div class="relative mb-4 max-w-md">
+      <svg lucideSearch class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></svg>
+      <input type="text" [(ngModel)]="search" placeholder="Buscar por nome, email ou empresa"
+         class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100" />
+    </div>
+    
     <div class="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-100">
       <table class="w-full text-left text-sm">
         <thead class="bg-slate-50 text-slate-500">
@@ -25,7 +32,7 @@
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-          @for (user of store.users(); track user.id) {
+          @for (user of filteredUsers(); track user.id) {
             <tr class="whitespace-nowrap hover:bg-slate-50">
               <td class="px-4 py-3">
                 <img [src]="user.image" [alt]="user.firstName" class="h-9 w-9 rounded-full bg-slate-100" />
@@ -40,6 +47,10 @@
               <td class="px-4 py-3">{{ user.address.state }}</td>
               <td class="px-4 py-3">{{ user.gender === 'male' ? 'Masculino' : 'Feminino' }}</td>
               <td class="px-4 py-3">{{ user.age }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="11" class="px-4 py-10 text-center text-slate-500">Nenhum funcionário encontrado.</td>
             </tr>
           }
         </tbody>
