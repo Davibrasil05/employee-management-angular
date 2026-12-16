@@ -35,8 +35,8 @@ export class UserDetailModal {
         items: [
           { label: 'Nome', value: u.firstName },
           { label: 'Sobrenome', value: u.lastName },
-          { label: 'Maiden name', value: u.maidenName || '-' },
-          { label: 'Username', value: u.username },
+          { label: 'Nome de solteira', value: u.maidenName || '-' },
+          { label: 'Nome de usuário', value: u.username },
           { label: 'Data de nascimento', value: formatBirthDate(u.birthDate) },
           { label: 'Idade', value: `${u.age} anos` },
           { label: 'Sexo', value: u.gender === 'male' ? 'Masculino' : 'Feminino' },
