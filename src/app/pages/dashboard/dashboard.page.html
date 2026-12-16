@@ -3,9 +3,9 @@
   <h1 class="mb-6 text-2xl font-bold text-slate-900">Dashboard</h1>
 
   @if (store.loading()) {
-    <p class="text-slate-500">Carregando...</p>
+    <app-loading-state />
   } @else if (store.error()) {
-    <p class="text-red-600">{{ store.error() }}</p>
+    <app-error-state [message]="store.error()!" (retry)="store.load(true)" />
   } @else {
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <app-stat-card label="Total de usuários" [value]="total()">

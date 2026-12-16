@@ -1,0 +1,10 @@
+<div class="flex flex-col items-center justify-center gap-4 rounded-2xl bg-white px-6 py-16 text-center shadow-sm ring-1 ring-slate-100" role="alert">
+  <span class="flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-500">
+    <svg lucideCloudOff class="h-7 w-7"></svg>
+  </span>
+  <p class="max-w-sm text-slate-600">{{ message() }}</p>
+  <button (click)="retry.emit()"
+          class="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+    Tentar novamente
+  </button>
+</div>

@@ -3,9 +3,9 @@
   <h1 class="mb-6 text-2xl font-bold text-slate-900">Funcionários</h1>
 
   @if (store.loading()) {
-    <p class="text-slate-500">Carregando...</p>
+    <app-loading-state />
   } @else if (store.error()) {
-    <p class="text-red-600">{{ store.error() }}</p>
+    <app-error-state [message]="store.error()!" (retry)="store.load(true)" />
   } @else {
     <div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-7">
       <div class="relative sm:col-span-2">
