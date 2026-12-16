@@ -7,25 +7,85 @@
   } @else if (store.error()) {
     <p class="text-red-600">{{ store.error() }}</p>
   } @else {
+    <div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-7">
+      <div class="relative sm:col-span-2">
+        <svg lucideSearch class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></svg>
+        <input type="text" [(ngModel)]="search" placeholder="Buscar por nome, email ou empresa"
+               class="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100" />
+      </div>
+
+      <div class="relative">
+        <select [(ngModel)]="gender"
+                class="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white pl-3 pr-9 text-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100">
+          <option value="">Todos os sexos</option>
+          <option value="male">Masculino</option>
+          <option value="female">Feminino</option>
+        </select>
+        <svg lucideChevronDown class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></svg>
+      </div>
+
+      <div class="flex gap-2 sm:col-span-2">
+        <input type="number" min="0" [(ngModel)]="minAge" placeholder="Idade mín."
+               class="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white px-3 text-sm [&::-webkit-inner-spin-button]:appearance-none focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100" />
+        <input type="number" min="0" [(ngModel)]="maxAge" placeholder="Idade máx."
+               class="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white px-3 text-sm [&::-webkit-inner-spin-button]:appearance-none focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100" />
+      </div>
+
+      <div class="relative">
+        <select [(ngModel)]="company"
+                class="h-11 w-full appearance-none truncate rounded-xl border border-slate-200 bg-white pl-3 pr-9 text-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100">
+          <option value="">Todas as empresas</option>
+          @for (c of companies(); track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+        <svg lucideChevronDown class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></svg>
+      </div>
+
+      <div class="relative">
+        <select [(ngModel)]="state"
+                class="h-11 w-full appearance-none truncate rounded-xl border border-slate-200 bg-white pl-3 pr-9 text-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100">
+          <option value="">Todos os estados</option>
+          @for (s of states(); track s) {
+            <option [value]="s">{{ s }}</option>
+          }
+        </select>
+        <svg lucideChevronDown class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></svg>
+      </div>
+    </div>
+
+    <div class="mb-3 flex items-center justify-between text-sm text-slate-500">
+      <span>{{ filteredUsers().length }} funcionário(s)</span>
+      <button (click)="clearFilters()" class="font-medium text-brand-600 hover:underline">Limpar filtros</button>
+    </div>
+
     <div class="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-100">
       <table class="w-full text-left text-sm">
         <thead class="bg-slate-50 text-slate-500">
           <tr>
             <th class="px-4 py-3 font-medium">Foto</th>
-            <th class="px-4 py-3 font-medium">Nome</th>
+            <th class="px-4 py-3 font-medium">
+              <button (click)="toggleSort('name')" class="hover:text-brand-600">Nome {{ sortIcon('name') }}</button>
+            </th>
             <th class="px-4 py-3 font-medium">Username</th>
             <th class="px-4 py-3 font-medium">Email</th>
             <th class="px-4 py-3 font-medium">Telefone</th>
-            <th class="px-4 py-3 font-medium">Empresa</th>
+            <th class="px-4 py-3 font-medium">
+              <button (click)="toggleSort('company')" class="hover:text-brand-600">Empresa {{ sortIcon('company') }}</button>
+            </th>
             <th class="px-4 py-3 font-medium">Cargo</th>
-            <th class="px-4 py-3 font-medium">Cidade</th>
+            <th class="px-4 py-3 font-medium">
+              <button (click)="toggleSort('city')" class="hover:text-brand-600">Cidade {{ sortIcon('city') }}</button>
+            </th>
             <th class="px-4 py-3 font-medium">Estado</th>
             <th class="px-4 py-3 font-medium">Sexo</th>
-            <th class="px-4 py-3 font-medium">Idade</th>
+            <th class="px-4 py-3 font-medium">
+              <button (click)="toggleSort('age')" class="hover:text-brand-600">Idade {{ sortIcon('age') }}</button>
+            </th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-          @for (user of store.users(); track user.id) {
+          @for (user of filteredUsers(); track user.id) {
             <tr class="whitespace-nowrap hover:bg-slate-50">
               <td class="px-4 py-3">
                 <img [src]="user.image" [alt]="user.firstName" class="h-9 w-9 rounded-full bg-slate-100" />
@@ -40,6 +100,10 @@
               <td class="px-4 py-3">{{ user.address.state }}</td>
               <td class="px-4 py-3">{{ user.gender === 'male' ? 'Masculino' : 'Feminino' }}</td>
               <td class="px-4 py-3">{{ user.age }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="11" class="px-4 py-10 text-center text-slate-500">Nenhum funcionário encontrado.</td>
             </tr>
           }
         </tbody>
