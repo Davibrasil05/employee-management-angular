@@ -94,7 +94,8 @@
         </thead>
         <tbody class="divide-y divide-slate-100">
           @for (user of filteredUsers(); track user.id) {
-              <tr (click)="selectedUser.set(user)" class="cursor-pointer whitespace-nowrap hover:bg-slate-50">              <td class="px-4 py-3">
+            <tr (click)="selectedUser.set(user)" class="cursor-pointer whitespace-nowrap hover:bg-slate-50">
+              <td class="px-4 py-3">
                 <img [src]="user.image" [alt]="user.firstName" class="h-9 w-9 rounded-full bg-slate-100" />
               </td>
               <td class="px-4 py-3 font-medium text-slate-900">{{ user.firstName }} {{ user.lastName }}</td>
